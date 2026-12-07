@@ -124,8 +124,64 @@ function calc(){
   $("saveTxt").textContent=diff>=1?"te ahorras vs. pagar la más chica primero":"cualquier orden te da casi lo mismo";
   $("interest").textContent=money(A.interest);
   $("barTxt").textContent="Libre en "+dateIn(A.months,true)+" · primero: "+label(top);
-  var msg="Calculé mis deudas en Plata Clara: si pago primero mi "+label(top).toLowerCase()+", quedo libre en "+dateIn(A.months)+". Calcula las tuyas gratis: "+location.href.split("#")[0];
-  $("wa").href="https://wa.me/?text="+encodeURIComponent(msg);
+  LAST={months:A.months,top:top,diff:diff,ds:A.ds.slice().sort(function(x,y){return x.paidAt-y.paidAt})};
+}
+
+// ---------- Imagen para compartir ----------
+var LAST=null,TIKTOK="https://www.tiktok.com/@plata_clara70";
+var SITE=(/^https:/.test(location.protocol)&&!/claude/.test(location.host))?location.href.split("#")[0]:"https://adanmarcos.github.io/plata-clara/";
+function shareText(){
+  return "Ya sé cuándo salgo de mis deudas: "+dateIn(LAST.months)+" 💪\nCalcula las tuyas gratis: "+SITE+"\n\nSigue a Plata Clara en TikTok para más tips de plata: "+TIKTOK;
+}
+function loadIcon(t){return new Promise(function(res){var im=new Image();im.onload=function(){res(im)};im.onerror=function(){res(null)};im.src="data:image/svg+xml,"+encodeURIComponent(t.svg.replace('stroke="currentColor"','stroke="#ffffff"').replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" '))})}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function fitText(c,txt,max,size,weight){do{c.font=weight+" "+size+"px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif";size-=2}while(c.measureText(txt).width>max&&size>20);return txt}
+function makeImage(){
+  var ds=LAST.ds.slice(0,5),types=ds.map(function(d){return T(d.ref.type)});
+  return Promise.all(types.map(loadIcon)).then(function(icons){
+    var W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;var c=cv.getContext("2d");
+    c.fillStyle="#0f5c4a";c.fillRect(0,0,W,H);
+    c.fillStyle="#13705a";c.beginPath();c.arc(W-60,120,260,0,7);c.fill();
+    rr(c,80,80,92,72,18);c.fillStyle="#ffd34d";c.fill();
+    c.fillStyle="#0f5c4a";c.font="800 44px system-ui,Arial,sans-serif";c.textAlign="center";c.fillText("S/",126,132);
+    c.textAlign="left";c.fillStyle="#fff";c.font="800 48px system-ui,Arial,sans-serif";c.fillText("Plata Clara",194,134);
+    c.fillStyle="#cfe7dd";c.font="500 44px system-ui,Arial,sans-serif";c.fillText("Quedo libre de deudas en",80,280);
+    c.fillStyle="#ffd34d";fitText(c,cap(dateIn(LAST.months)),920,124,"800");c.fillText(cap(dateIn(LAST.months)),76,410);
+    c.fillStyle="#cfe7dd";c.font="500 38px system-ui,Arial,sans-serif";c.fillText("en "+monthsText(LAST.months),80,470);
+    rr(c,60,530,W-120,ds.length*112+110,36);c.fillStyle="#ffffff";c.fill();
+    c.fillStyle="#5b6964";c.font="700 32px system-ui,Arial,sans-serif";c.fillText("Mi orden de pago",110,600);
+    ds.forEach(function(d,i){
+      var y=640+i*112,t=types[i];
+      rr(c,110,y,80,80,20);c.fillStyle=t.color;c.fill();
+      if(icons[i])c.drawImage(icons[i],126,y+16,48,48);
+      c.fillStyle="#14201c";fitText(c,(i+1)+". "+label(d.ref),560,40,"700");c.fillText((i+1)+". "+label(d.ref),214,y+38);
+      c.fillStyle="#5b6964";c.font="600 32px system-ui,Arial,sans-serif";c.textAlign="right";c.fillText("✓ "+dateIn(d.paidAt,true),W-110,y+38);c.textAlign="left";
+      rr(c,214,y+56,W-324,16,8);c.fillStyle="#eef5f1";c.fill();
+      rr(c,214,y+56,Math.max(24,(W-324)*d.paidAt/LAST.months),16,8);c.fillStyle=t.color;c.fill();
+    });
+    var by=530+ds.length*112+140;
+    if(LAST.diff>=1){rr(c,60,by,W-120,120,30);c.fillStyle="#ffd34d";c.fill();c.fillStyle="#14201c";fitText(c,"Me ahorro "+money(LAST.diff)+" en intereses",880,50,"800");c.textAlign="center";c.fillText("Me ahorro "+money(LAST.diff)+" en intereses",W/2,by+76);c.textAlign="left";by+=150}
+    c.textAlign="center";c.fillStyle="#fff";c.font="800 46px system-ui,Arial,sans-serif";c.fillText("Calcula las tuyas gratis",W/2,H-150);
+    c.fillStyle="#cfe7dd";c.font="600 36px system-ui,Arial,sans-serif";c.fillText("Síguenos en TikTok  @plata_clara70",W/2,H-90);
+    return new Promise(function(res){cv.toBlob(function(b){res(b)},"image/png")});
+  });
+}
+function openSheet(blob){
+  var url=URL.createObjectURL(blob),s=$("sheet");
+  $("sheetImg").src=url;$("sheetDl").href=url;
+  $("sheetWa").href="https://wa.me/?text="+encodeURIComponent(shareText());
+  s.hidden=false;
+}
+function onShare(){
+  if(!LAST)return;var b=$("wa");b.disabled=true;var old=b.lastChild.textContent;b.lastChild.textContent="Preparando imagen…";
+  makeImage().then(function(blob){
+    var file=new File([blob],"mi-plan-plata-clara.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      return navigator.share({files:[file],text:shareText()}).catch(function(e){if(e&&e.name!=="AbortError")openSheet(blob)});
+    }
+    openSheet(blob);
+  }).catch(function(){$("sheetWa").href="https://wa.me/?text="+encodeURIComponent(shareText());window.location.href=$("sheetWa").href})
+  .then(function(){b.disabled=false;b.lastChild.textContent=old});
 }
 
 function init(){
@@ -134,6 +190,9 @@ function init(){
   $("clear").addEventListener("click",function(){debts=[];isExample=false;budgetTouched=false;$("example").hidden=true;renderDebts();calc();$("types").scrollIntoView({block:"center",behavior:"smooth"})});
   $("budget").addEventListener("input",function(){budget=parseFloat($("budget").value)||0;budgetTouched=true;$("budgetR").value=budget;markOwn();calc()});
   $("budgetR").addEventListener("input",function(){setBudget(parseFloat($("budgetR").value)||0,true);markOwn();calc()});
+  $("wa").addEventListener("click",function(){safe(onShare)});
+  $("sheetClose").addEventListener("click",function(){$("sheet").hidden=true});
+  $("sheet").addEventListener("click",function(e){if(e.target===$("sheet"))$("sheet").hidden=true});
   calc();
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){safe(init)});else safe(init);

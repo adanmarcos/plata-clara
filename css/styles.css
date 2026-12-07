@@ -1,5 +1,6 @@
 :root{--bg:#f3f7f4;--card:#fff;--ink:#14201c;--mute:#5b6964;--line:#dfe6e2;--green:#0f5c4a;--green2:#1c8a6d;--gold:#ffd34d;--red:#c8372d;--soft:#eef5f1}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
@@ -77,6 +78,16 @@ h3{font-size:16px;margin:18px 16px 10px}
 .pill.gold{background:var(--gold)}.pill.gold span{color:#5a4a00}
 .wa{display:flex;align-items:center;justify-content:center;gap:8px;margin:16px 16px 0;min-height:50px;border-radius:14px;background:#25d366;color:#08331a;font-weight:800;font-size:16px;text-decoration:none}
 .wa svg{width:24px;height:24px}
+button.wa{width:calc(100% - 32px);border:0;cursor:pointer;font-family:inherit}
+button.wa:disabled{opacity:.7}
+.wa-note{text-align:center;font-size:13px;color:var(--mute);margin:6px 16px 0}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px}
+.sheet-in{background:var(--card);border-radius:20px;padding:18px;width:min(420px,100%);max-height:calc(100svh - 32px);overflow:auto;position:relative}
+.sheet-t{font-weight:800;font-size:19px;margin:0 0 12px}
+.sheet-in img{display:block;width:100%;border-radius:12px;margin-bottom:12px}
+.sheet-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);font-size:22px;cursor:pointer}
+.btn-dl{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none;margin-bottom:10px}
+.sheet .wa{margin:0}
 .error{margin:16px;background:#fdecea;border:2px solid var(--red);color:#7a1d16;border-radius:14px;padding:14px;font-weight:600}
 .privacy{font-size:14px;color:var(--mute);text-align:center;margin-top:14px}
 .ad-slot{margin:22px auto;min-height:90px;border:1px dashed var(--line);border-radius:10px}
