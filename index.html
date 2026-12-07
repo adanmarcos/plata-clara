@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de deudas: ¿cuál pago primero? | Plata Clara</title>
+<meta name="description" content="Calculadora gratis para saber qué deuda pagar primero. Compara el método avalancha y bola de nieve, cuántos meses te faltan y cuánto interés te ahorras. Tus datos no salen de tu celular.">
+<meta property="og:title" content="¿Qué deuda pago primero? Calculadora gratis">
+<meta property="og:description" content="Pon tus deudas y descubre el orden que te ahorra más intereses.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f5c4a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5c4a'/%3E%3Ctext x='16' y='22' font-size='18' text-anchor='middle' fill='%23ffd34d' font-family='Arial' font-weight='700'%3ES/%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/styles.css?v=20261207">
+<script>window.__BRAND__={name:"Plata Clara",tiktok:"https://www.tiktok.com/@plata_clara70"};</script>
+<script defer src="js/app.js?v=20261207"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="./"><span class="logo-mark">S/</span> Plata Clara</a>
+    <a class="tt" href="https://www.tiktok.com/@plata_clara70" rel="noopener">Síguenos en TikTok</a>
+  </div>
+</header>
+
+<main>
+<section class="tool wrap" id="calculadora">
+  <h1>¿Qué deuda pago primero?</h1>
+  <p class="lead">Anota tus deudas y cuánto puedes pagar al mes. Te digo el orden que te ahorra más intereses y cuándo quedas libre.</p>
+
+  <div class="tool-grid">
+    <div class="card inputs">
+      <div class="debts-head">
+        <h2>Tus deudas</h2>
+        <label class="cur">Moneda
+          <select id="moneda"><option value="S/">Soles (S/)</option><option value="$">Dólares ($)</option></select>
+        </label>
+      </div>
+      <p class="example-note" id="exampleNote">Estos son datos de ejemplo. Cámbialos por los tuyos.</p>
+      <div id="debts"></div>
+      <button type="button" class="add" id="add">+ Agregar otra deuda</button>
+
+      <div class="budget">
+        <label for="budget">¿Cuánto puedes pagar en total cada mes?</label>
+        <div class="money"><span class="sym" id="symB">S/</span><input id="budget" type="number" inputmode="decimal" min="0" step="10" value="1200"></div>
+        <p class="hint" id="minHint"></p>
+      </div>
+    </div>
+
+    <div class="card results" id="resultado" aria-live="polite">
+      <div id="error" class="error" hidden></div>
+      <div id="out">
+        <p class="kicker">Paga primero</p>
+        <p class="first" id="firstName">—</p>
+        <p class="why" id="firstWhy"></p>
+
+        <div class="stats">
+          <div><b id="months">—</b><span>para quedar libre</span></div>
+          <div><b id="interest">—</b><span>de intereses en total</span></div>
+        </div>
+        <div class="save" id="save"></div>
+
+        <h3>Tu orden de pago</h3>
+        <ol class="order" id="order"></ol>
+
+        <h3>Saldo total mes a mes</h3>
+        <div class="chart" id="chart"></div>
+        <p class="legend"><span class="sw a"></span>Avalancha (tasa más alta primero) <span class="sw b"></span>Bola de nieve (deuda más chica primero)</p>
+      </div>
+    </div>
+  </div>
+  <p class="privacy">🔒 Todo se calcula en tu celular. Tus datos no se envían a ningún lado.</p>
+</section>
+
+<div class="wrap"><div class="ad-slot" data-ad="leaderboard" aria-hidden="true"><!-- Pega aquí el código de anuncio de Google AdSense --></div></div>
+
+<section class="content wrap">
+  <h2>Cómo saber qué deuda pagar primero</h2>
+  <p>Cuando tienes varias deudas, cada mes pagas el mínimo de todas y lo que te sobra lo pones en <strong>una sola</strong>. La pregunta es cuál. Hay dos métodos conocidos:</p>
+  <div class="two">
+    <div>
+      <h3>Método avalancha</h3>
+      <p>Pones el dinero extra en la deuda con la <strong>tasa de interés más alta</strong>. Matemáticamente es el que menos intereses te cobra en total. Es el que esta calculadora recomienda.</p>
+    </div>
+    <div>
+      <h3>Método bola de nieve</h3>
+      <p>Pones el dinero extra en la deuda con el <strong>saldo más pequeño</strong>. Pagas algo más de interés, pero cierras deudas antes y eso motiva. Si te cuesta mantener el plan, puede convenirte.</p>
+    </div>
+  </div>
+  <p>Cuando terminas una deuda, lo que pagabas en ella pasa a la siguiente. Así el pago crece solo, como una bola que rueda.</p>
+
+  <div class="ad-slot" data-ad="in-content" aria-hidden="true"><!-- Pega aquí el código de anuncio de Google AdSense --></div>
+
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Qué tasa pongo: TEA o TEM?</summary><p>Pon la <strong>TEA</strong> (tasa efectiva anual), que es la que los bancos en Perú deben mostrar en tu estado de cuenta. La calculadora la convierte a mensual por ti. Si solo sabes la mensual, multiplícala aproximadamente por 12 y verás un resultado cercano.</p></details>
+  <details><summary>¿Y si mi pago mensual no alcanza para los mínimos?</summary><p>La calculadora te avisa. En ese caso conviene hablar con tu banco para reprogramar, antes de caer en mora, porque la mora suma intereses y afecta tu historial crediticio.</p></details>
+  <details><summary>¿El resultado es exacto?</summary><p>Es una estimación: supone que la tasa no cambia, que no usas más la tarjeta y no incluye comisiones, seguros ni el ITF. Sirve para decidir el orden, no reemplaza el cronograma de tu banco.</p></details>
+  <details><summary>¿Guardan mis datos?</summary><p>No. Todo se calcula dentro de tu navegador y no se envía a ningún servidor.</p></details>
+
+  <p class="disclaimer">Contenido educativo. No es asesoría financiera personalizada.</p>
+</section>
+</main>
+<a class="bar" id="bar" href="#resultado"><span id="barTxt">Calculando…</span><b>Ver plan ↓</b></a>
+
+<footer class="foot">
+  <div class="wrap">© 2026 Plata Clara · Educación financiera simple · <a href="https://www.tiktok.com/@plata_clara70" rel="noopener">TikTok @plata_clara70</a></div>
+</footer>
+</body>
+</html>
